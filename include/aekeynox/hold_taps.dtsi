@@ -6,18 +6,20 @@
 
 // Human-readable constants for the layer indexes.
 // Make sure to update this table if you edit the order / number of layers in the keymap.
-#define BASE_LAYER     0
-#define NUM_LOCK_LAYER 1
-#define SYMBOLS_LAYER  2
-#define VIM_NAV_LAYER  3
-#define NAV_NUM_LAYER  4
-#define CALLUM_LAYER   5
-#define NUM_ROW_LAYER  6
-#define FN_MEDIA_LAYER 7
+#define BASE_LAYER          0
+#define NUM_LOCK_LAYER      1
+#define SYMBOLS_LAYER       2
+#define VIM_NAV_LAYER       3
+#define NAV_NUM_LAYER       4
+#define CALLUM_LAYER        5
+#define NUM_ROW_LEFT_LAYER  6
+#define NUM_ROW_RIGHT_LAYER 7
+#define NUM_ROW_LAYER       8
+#define FN_MEDIA_LAYER      9
 
 // Potentially used by other keymaps deriving from this one, who may add extra layers.
 // Make sure this stays equal to <index_of_last_layer> + 1
-#define EXTRA_LAYERS_START_INDEX 8
+#define EXTRA_LAYERS_START_INDEX 10
 
 
 /**
@@ -137,12 +139,19 @@
   #define RTHUMB_REACH  &mt ALT_CTL ENTER
   #define RTHUMB_HOME   RTHUMB_TT
   #define RTHUMB_TUCK   &sym_shift_altgr
-#elif defined HT_HOME_ROW_MODS || defined HT_CALLUM_MODS
+#elif defined HT_HOME_ROW_MODS
   #define LTHUMB_TUCK   &shift_caps
   #define LTHUMB_HOME   LTHUMB_HRM
   #define LTHUMB_REACH  &MHSC FN_MEDIA_LAYER REACH_TAP
   #define RTHUMB_REACH  &MHSC HRM_LAYER ENTER
   #define RTHUMB_HOME   RTHUMB_HRM
+  #define RTHUMB_TUCK   &sym_shift_altgr
+#elif defined HT_CALLUM_MODS
+  #define LTHUMB_TUCK   &shift_caps
+  #define LTHUMB_HOME   &EZ_SLL(NAV_LAYER)
+  #define LTHUMB_REACH  &EZ_SLL(NUM_ROW_LAYER_LEFT)
+  #define RTHUMB_REACH  &EZ_SLL(NUM_ROW_LAYER_RIGHT)
+  #define RTHUMB_HOME   &EZ_SLL(NAV_LAYER)
   #define RTHUMB_TUCK   &sym_shift_altgr
 #elif defined HT_TWO_THUMB_KEYS || defined HT_CALLUM_MODS_2TK
   #define LTHUMB_TUCK   &mt LSHIFT REACH_TAP
@@ -181,9 +190,11 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
+#define EZ_SLL(layer) bsll (layer) ((layer) (layer))
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
+
 &sl { ignore-modifiers; }; // keep one-shot-mods when chained into a one-shot-layer
 &sk { quick-release; };    // must-have! (lots of false positives otherwise)
 
@@ -233,6 +244,21 @@
       bindings = <&mo>, <&osl>;
     };
 
+		// sticky layer, but double tapping locks the layer
+    OMIT_IF_NO_REF osll one_shot_layer_lock {
+  	  compatible = "zmk,behavior-tap-dance";
+  		#binding-cells = <2>;
+  		tapping-term-ms = <TAPPING_TERM>;
+  		bindings = <&osl layer, &to layer>;
+  	};
+    OMIT_IF_NO_REF bsll: better_sticky_layer_lock {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <TAPPING_TERM>;
+      flavor = "tap-preferred";
+      bindings = <&mo>, <&osll>;
+    };
+
     // like ZMK's sticky key (sk) but with a more robust timing
     OMIT_IF_NO_REF osm: one_shot_modifier {
       compatible = "zmk,behavior-macro-one-param";
@@ -276,16 +302,10 @@
 
     // mod‐morph to have Capslock on double‐tap Shift
     OMIT_IF_NO_REF shift_caps: shift_caps {
-      compatible = "zmk,behavior-mod-morph";
+      compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
-      bindings  = <&EZ_SK(LSHIFT)>, <&unshift_caps>;
-      mods      = <(MOD_LSFT)>;
-    };
-    // removes Sticky Left Shift before activating caps word
-    OMIT_IF_NO_REF unshift_caps: unshift_caps {
-      compatible = "zmk,behavior-macro";
-      #binding-cells = <0>;
-      bindings = <&macro_tap &kp K_CANCEL>, <&caps_word>;
+			tapping-tem-ms = <TAPPING_TERM>;
+      bindings  = <&EZ_SK(LSHIFT)>, <&caps_word>, <&CAPS>;
     };
 
     // mod-morphs to restore Shift+Space and Ctrl+Backspace for certain keymaps
