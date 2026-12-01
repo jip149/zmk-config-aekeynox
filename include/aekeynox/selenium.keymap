@@ -83,8 +83,8 @@
     vim_nav_layer: vim_nav_layer {
       display-name = "VimNav";
       bindings = <SELENIUM_KEYMAP_BINDINGS(
-        &trans  ,  &none    X_CTL_W  &vim_prev &vim_next &kp ENTER ,   &kp HOME  &kp PG_DN     &kp PG_UP &kp END   &kp DEL ,  &trans ,
-        &trans  ,  X_ALL    X_SAVE   X_SHTAB   &kp TAB   &kp SPACE ,   &kp LEFT  &kp DOWN      &kp UP    &kp RIGHT &none   ,  &trans ,
+        &trans  ,  &none    X_CTL_W  &vim_prev &vim_next &kp SPACE ,   &kp HOME  &kp PG_DN     &kp PG_UP &kp END   &kp DEL ,  &trans ,
+        &trans  ,  X_ALL    X_SAVE   X_SHTAB   &kp TAB   &kp ENTER ,   &kp LEFT  &kp DOWN      &kp UP    &kp RIGHT &none   ,  &trans ,
         &trans  ,  X_UNDO   X_CUT    X_COPY    X_PASTE   X_REDO    ,   &none     &kp C_AL_LOCK &kp SCLK  &kp PSCRN &kp INS ,  &trans ,
     VIM_LTHUMB_TUCK , &sc FN_MEDIA_LAYER DEL , &mo NUM_ROW_LAYER   ,   &mo NUM_ROW_LAYER ,  &mo FN_MEDIA_LAYER , NAV_RTHUMB_TUCK
       )>;
