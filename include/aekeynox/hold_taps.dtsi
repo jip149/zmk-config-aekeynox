@@ -245,7 +245,7 @@
     };
 
     // sticky layer, but double tapping locks the layer
-    OMIT_IF_NO_REF osll one_shot_layer_lock {
+    OMIT_IF_NO_REF osll: one_shot_layer_lock {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <2>;
       tapping-term-ms = <TAPPING_TERM>;
