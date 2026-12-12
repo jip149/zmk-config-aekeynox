@@ -65,10 +65,12 @@ include:
     shield: totem-wired_left
     artifact-name: totem-wired_left
     cmake-args: &cmake-args -DZMK_EXTRA_MODULES="/__w/zmk-config-aekeynox/zmk-config-aekeynox;/tmp/zmk-config/zmk-wired-totem/totem-wired-module"
+    snippet: zmk-usb-logging
   - board: xiao_rp2040//zmk
     shield: totem-wired_right
     artifact-name: totem-wired_right
     cmake-args: &cmake-args -DZMK_EXTRA_MODULES="/__w/zmk-config-aekeynox/zmk-config-aekeynox;/tmp/zmk-config/zmk-wired-totem/totem-wired-module"
+    snippet: zmk-usb-logging
 
 #    # Corne + nice!nano v2
 #  - board: nice_nano@2//zmk
