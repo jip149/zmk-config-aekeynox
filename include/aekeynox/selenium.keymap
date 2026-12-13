@@ -86,7 +86,7 @@
         &trans  ,  X_REDO   X_CTL_W  &vim_prev &vim_next &kp ESC   ,   &kp ENTER &kp HOME      &kp PG_DN &kp PG_UP &kp END    ,  &trans ,
         &trans  ,  X_ALL    X_SAVE   X_SHTAB   &kp TAB   &kp BSPC  ,   &kp SPACE &kp LEFT      &kp DOWN  &kp UP    &kp RIGHT  ,  &trans ,
         &trans  ,  X_UNDO   X_CUT    X_COPY    X_PASTE   &kp DEL   ,   C_NBSP    &kp C_AL_LOCK &kp SCLK  &kp PSCRN &kp INS    ,  &trans ,
-                           &to BASE_LAYER , &EZ_SLL(FN_MEDIA_LAYER) , &num_row   ,   &EZ_SLL(NUM_ROW_LAYER) ,  &EZ_SLL(FN_MEDIA_LAYER) , &to BASE_LAYER
+                           &to BASE_LAYER , &EZ_SLL(FN_MEDIA_LAYER) , &EZ_SLL(NUM_ROW_LAYER)   ,   &EZ_SLL(NUM_ROW_LAYER) ,  &EZ_SLL(FN_MEDIA_LAYER) , &to BASE_LAYER
       )>;
     };
 
