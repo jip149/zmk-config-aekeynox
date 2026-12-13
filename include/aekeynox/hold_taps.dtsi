@@ -194,6 +194,7 @@
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
+#define SHIFT_CAPS    shift_caps (LSHIFT) (0)
 
 &sl { ignore-modifiers; }; // keep one-shot-mods when chained into a one-shot-layer
 &sk { quick-release; };    // must-have! (lots of false positives otherwise)
@@ -318,11 +319,19 @@
     };
 
     // mod‐morph to have Capslock on double‐tap Shift
-    OMIT_IF_NO_REF shift_caps: shift_caps {
+    OMIT_IF_NO_REF shift_caps_td:  shift_caps_tap_dance {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
 			tapping-term-ms = <TAPPING_TERM>;
       bindings  = <&EZ_SK(LSHIFT)>, <&caps_word>, <&kp CAPS>;
+		};
+    OMIT_IF_NO_REF shift_caps: shift_caps {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <TAPPING_TERM>;
+      flavor = "tap-preferred";
+      bindings = <&kp>, <&shift_caps_td>;
+      hold-while-undecided;
     };
 
     // mod-morphs to restore Shift+Space and Ctrl+Backspace for certain keymaps
