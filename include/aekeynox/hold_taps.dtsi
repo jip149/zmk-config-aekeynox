@@ -245,7 +245,7 @@
     };
 
     // sticky layer, but double tapping locks the layer
-		#define BSLL(layer) OMIT_IF_NO_REF bsll: better_sticky_layer_lock_##layer { \
+		#define BSLL(layer) OMIT_IF_NO_REF bsll_##layer: better_sticky_layer_lock_##layer { \
       compatible = "zmk,behavior-tap-dance"; \
       #binding-cells = <0>; \
       tapping-term-ms = <TAPPING_TERM>; \
