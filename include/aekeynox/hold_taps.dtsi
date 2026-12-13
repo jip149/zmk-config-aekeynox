@@ -190,7 +190,7 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) bsll (layer) ((layer) (layer))
+#define EZ_SLL(layer) bsll (layer) (layer)
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
@@ -245,11 +245,18 @@
     };
 
     // sticky layer, but double tapping locks the layer
-    OMIT_IF_NO_REF osll: one_shot_layer_lock {
+    OMIT_IF_NO_REF td_osll: tap_dance one_shot_layer_lock {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <2>;
       tapping-term-ms = <TAPPING_TERM>;
       bindings = <&osl, &to>;
+    };
+    OMIT_IF_NO_REF osll: one_shot_layer_lock {
+      compatible = "zmk,behavior-macro-one-param";
+      #binding-cells = <1>;
+      tap-ms = <0>;
+      wait-ms = <0>;
+      bindings = <&macro_param_1to1>, <&macro_param_1to2>, <&macro_tap &td_osll MACRO_PLACEHOLDER MACRO_PLACEHOLDER>;
     };
     OMIT_IF_NO_REF bsll: better_sticky_layer_lock {
       compatible = "zmk,behavior-hold-tap";
