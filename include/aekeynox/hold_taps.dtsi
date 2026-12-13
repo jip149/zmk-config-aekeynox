@@ -190,7 +190,7 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) bsll_##layer
+#define EZ_SLL(layer) BSLL_NAME(layer)
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
@@ -245,7 +245,10 @@
     };
 
     // sticky layer, but double tapping locks the layer
-		#define BSLL(layer) OMIT_IF_NO_REF bsll_##layer: better_sticky_layer_lock_##layer { \
+    #define PASTER(x, y) x##y
+		#define BSLL_NAME(layer) PASTER(bsll_, layer)
+		#define BSLL_DESC(layer) PASTER(better_sticky_layer_lock_, layer)
+		#define BSLL(layer) OMIT_IF_NO_REF BSLL_NAME: BSLL_DESC(layer) { \
       compatible = "zmk,behavior-tap-dance"; \
       #binding-cells = <0>; \
       tapping-term-ms = <TAPPING_TERM>; \
@@ -308,7 +311,7 @@
     OMIT_IF_NO_REF shift_caps: shift_caps {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
-			tapping-tem-ms = <TAPPING_TERM>;
+			tapping-term-ms = <TAPPING_TERM>;
       bindings  = <&EZ_SK(LSHIFT)>, <&caps_word>, <&kp CAPS>;
     };
 
