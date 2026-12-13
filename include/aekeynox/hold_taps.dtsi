@@ -245,25 +245,11 @@
     };
 
     // sticky layer, but double tapping locks the layer
-    OMIT_IF_NO_REF tdosll: tap_dance_one_shot_layer_lock {
+    OMIT_IF_NO_REF bsll: better_sticky_layer_lock {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <2>;
       tapping-term-ms = <TAPPING_TERM>;
-      bindings = <&osl, &to>;
-    };
-    OMIT_IF_NO_REF osll: one_shot_layer_lock {
-      compatible = "zmk,behavior-macro-one-param";
-      #binding-cells = <1>;
-      tap-ms = <0>;
-      wait-ms = <0>;
-      bindings = <&macro_param_1to1>, <&macro_param_1to2>, <&macro_tap &tdosll MACRO_PLACEHOLDER MACRO_PLACEHOLDER>;
-    };
-    OMIT_IF_NO_REF bsll: better_sticky_layer_lock {
-      compatible = "zmk,behavior-hold-tap";
-      #binding-cells = <2>;
-      tapping-term-ms = <TAPPING_TERM>;
-      flavor = "tap-preferred";
-      bindings = <&mo>, <&osll>;
+      bindings = <&bsl>, <&to>;
     };
 
     // like ZMK's sticky key (sk) but with a more robust timing
