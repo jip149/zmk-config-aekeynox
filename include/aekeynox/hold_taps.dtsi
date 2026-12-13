@@ -298,7 +298,7 @@
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
 			tapping-tem-ms = <TAPPING_TERM>;
-      bindings  = <&EZ_SK(LSHIFT)>, <&caps_word>, <&CAPS>;
+      bindings  = <&EZ_SK(LSHIFT)>, <&caps_word>, <&kp CAPS>;
     };
 
     // mod-morphs to restore Shift+Space and Ctrl+Backspace for certain keymaps
