@@ -149,8 +149,8 @@
 #elif defined HT_CALLUM_MODS
   #define LTHUMB_TUCK   &shift_caps
   #define LTHUMB_HOME   &EZ_SLL(NAV_LAYER)
-  #define LTHUMB_REACH  &EZ_SLL(NUM_ROW_LAYER_LEFT)
-  #define RTHUMB_REACH  &EZ_SLL(NUM_ROW_LAYER_RIGHT)
+  #define LTHUMB_REACH  &EZ_SLL(NUM_ROW_LEFT_LAYER)
+  #define RTHUMB_REACH  &EZ_SLL(NUM_ROW_RIGHT_LAYER)
   #define RTHUMB_HOME   &EZ_SLL(NAV_LAYER)
   #define RTHUMB_TUCK   &sym_shift_altgr
 #elif defined HT_TWO_THUMB_KEYS || defined HT_CALLUM_MODS_2TK
