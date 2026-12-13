@@ -148,10 +148,10 @@
   #define RTHUMB_TUCK   &sym_shift_altgr
 #elif defined HT_CALLUM_MODS
   #define LTHUMB_TUCK   &shift_caps
-  #define LTHUMB_HOME   &EZ_SLL(NAV_LAYER)
+  #define LTHUMB_HOME   &EZ_SLL(VIM_NAV_LAYER)
   #define LTHUMB_REACH  &EZ_SLL(NUM_ROW_LEFT_LAYER)
   #define RTHUMB_REACH  &EZ_SLL(NUM_ROW_RIGHT_LAYER)
-  #define RTHUMB_HOME   &EZ_SLL(NAV_LAYER)
+  #define RTHUMB_HOME   &EZ_SLL(VIM_NAV_LAYER)
   #define RTHUMB_TUCK   &sym_shift_altgr
 #elif defined HT_TWO_THUMB_KEYS || defined HT_CALLUM_MODS_2TK
   #define LTHUMB_TUCK   &mt LSHIFT REACH_TAP
@@ -190,7 +190,7 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) bsll (layer) (layer)
+#define EZ_SLL(layer) bsll_##layer
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
@@ -245,19 +245,23 @@
     };
 
     // sticky layer, but double tapping locks the layer
-    OMIT_IF_NO_REF bslm: better_sticky_layer_one_arg {
-      compatible = "zmk,behavior-macro-one-param";
-      #binding-cells = <1>;
-      tap-ms = <0>;
-      wait-ms = <0>;
-      bindings = <&macro_param_1to1>, <&macro_param_1to2>, <&macro_tap &bsl MACRO_PLACEHOLDER MACRO_PLACEHOLDER>;
+		#define BSLL(layer) OMIT_IF_NO_REF bsll: better_sticky_layer_lock_##layer { \
+      compatible = "zmk,behavior-tap-dance"; \
+      #binding-cells = <0>; \
+      tapping-term-ms = <TAPPING_TERM>; \
+      bindings = <&bsl (layer) (layer)>, <&to (layer)>; \
     };
-    OMIT_IF_NO_REF bsll: better_sticky_layer_lock {
-      compatible = "zmk,behavior-tap-dance";
-      #binding-cells = <2>;
-      tapping-term-ms = <TAPPING_TERM>;
-      bindings = <&bslm>, <&to>;
-    };
+
+		BSLL(BASE_LAYER)
+		BSLL(NUM_LOCK_LAYER)
+		BSLL(SYMBOLS_LAYER)
+		BSLL(VIM_NAV_LAYER)
+		BSLL(NAV_NUM_LAYER)
+		BSLL(CALLUM_LAYER)
+		BSLL(NUM_ROW_LEFT_LAYER)
+		BSLL(NUM_ROW_RIGHT_LAYER)
+		BSLL(NUM_ROW_LAYER)
+		BSLL(FN_MEDIA_LAYER)
 
     // like ZMK's sticky key (sk) but with a more robust timing
     OMIT_IF_NO_REF osm: one_shot_modifier {
