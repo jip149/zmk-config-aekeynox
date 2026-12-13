@@ -190,7 +190,7 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) BSLL_NAME(layer)
+#define EZ_SLL(layer) BSLL_NAME(layer) (layer) (0)
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
@@ -241,26 +241,29 @@
       #binding-cells = <2>;
       tapping-term-ms = <TAPPING_TERM>;
       flavor = "tap-preferred";
-      bindings = <&mo>, <&sl>;
+      bindings = <&mo>, <&osl>;
     };
 
     // sticky layer, but double tapping locks the layer
-    OMIT_IF_NO_REF bslh: better_sticky_layer_hold_preferred {
-      compatible = "zmk,behavior-hold-tap";
-      #binding-cells = <2>;
-      tapping-term-ms = <TAPPING_TERM>;
-      flavor = "hold-preferred";
-      bindings = <&mo>, <&osl>;
-    };
     #define BSLL_PASTER(x, y) x##y
+		#define TDLL_NAME(layer) BSLL_PASTER(tdll_, layer)
+		#define TDLL_DESC(layer) BSLL_PASTER(tap_dance_layer_lock_, layer)
 		#define BSLL_NAME(layer) BSLL_PASTER(bsll_, layer)
 		#define BSLL_DESC(layer) BSLL_PASTER(better_sticky_layer_lock_, layer)
-		#define BSLL(layer) OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
-      compatible = "zmk,behavior-tap-dance"; \
-      #binding-cells = <0>; \
-      tapping-term-ms = <TAPPING_TERM>; \
-      bindings = <&bsl (layer) (layer)>, <&to (layer)>; \
-    };
+		#define BSLL(layer) \
+		  OMIT_IF_NO_REF TDLL_NAME(layer): TDLL_DESC(layer) { \
+        compatible = "zmk,behavior-tap-dance"; \
+        #binding-cells = <0>; \
+        tapping-term-ms = <TAPPING_TERM>; \
+        bindings = <&osl (layer)>, <&to (layer)>; \
+			}; \
+		  OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
+        compatible = "zmk,behavior-hold-tap";
+        #binding-cells = <2>;
+        tapping-term-ms = <TAPPING_TERM>;
+        flavor = "tap-preferred";
+        bindings = <&mo>, <&TDLL_NAME(layer)>;
+      };
 
 		BSLL(BASE_LAYER)
 		BSLL(NUM_LOCK_LAYER)
