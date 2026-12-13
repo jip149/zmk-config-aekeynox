@@ -258,11 +258,11 @@
         bindings = <&osl (layer)>, <&to (layer)>; \
 			}; \
 		  OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
-        compatible = "zmk,behavior-hold-tap";
-        #binding-cells = <2>;
-        tapping-term-ms = <TAPPING_TERM>;
-        flavor = "tap-preferred";
-        bindings = <&mo>, <&TDLL_NAME(layer)>;
+        compatible = "zmk,behavior-hold-tap"; \
+        #binding-cells = <2>; \
+        tapping-term-ms = <TAPPING_TERM>; \
+        flavor = "tap-preferred"; \
+        bindings = <&mo>, <&TDLL_NAME(layer)>; \
       };
 
 		BSLL(BASE_LAYER)
