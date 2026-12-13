@@ -190,7 +190,7 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) bsll (layer) (layer)
+#define EZ_SLL(layer) bsll ((layer) (layer)) (layer)
 #define EZ_SK(mod)    bsk (mod) (mod)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
