@@ -245,10 +245,10 @@
     };
 
     // sticky layer, but double tapping locks the layer
-    #define PASTER(x, y) x##y
-		#define BSLL_NAME(layer) PASTER(bsll_, layer)
-		#define BSLL_DESC(layer) PASTER(better_sticky_layer_lock_, layer)
-		#define BSLL(layer) OMIT_IF_NO_REF BSLL_NAME: BSLL_DESC(layer) { \
+    #define BSLL_PASTER(x, y) x##y
+		#define BSLL_NAME(layer) BSLL_PASTER(bsll_, layer)
+		#define BSLL_DESC(layer) BSLL_PASTER(better_sticky_layer_lock_, layer)
+		#define BSLL(layer) OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
       compatible = "zmk,behavior-tap-dance"; \
       #binding-cells = <0>; \
       tapping-term-ms = <TAPPING_TERM>; \
