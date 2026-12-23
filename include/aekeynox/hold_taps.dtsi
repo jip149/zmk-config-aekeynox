@@ -251,12 +251,12 @@
 		#define TDLL_DESC(layer) BSLL_PASTER(tap_dance_layer_lock_, layer)
 		#define BSLL_NAME(layer) BSLL_PASTER(bsll_, layer)
 		#define BSLL_DESC(layer) BSLL_PASTER(better_sticky_layer_lock_, layer)
-		#define BSLL(layer) \
+		#define BSLL(layer, lock_layer) \
 		  OMIT_IF_NO_REF TDLL_NAME(layer): TDLL_DESC(layer) { \
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
         tapping-term-ms = <TAPPING_TERM>; \
-        bindings = <&osl (layer)>, <&to (layer)>; \
+        bindings = <&osl (layer)>, <&to (lock_layer)>; \
 			}; \
 		  OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
         compatible = "zmk,behavior-hold-tap"; \
@@ -266,16 +266,16 @@
         bindings = <&mo>, <&TDLL_NAME(layer)>; \
       };
 
-		BSLL(BASE_LAYER)
-		BSLL(NUM_LOCK_LAYER)
-		BSLL(SYMBOLS_LAYER)
-		BSLL(VIM_NAV_LAYER)
-		BSLL(NAV_NUM_LAYER)
-		BSLL(CALLUM_LAYER)
-		BSLL(NUM_ROW_LEFT_LAYER)
-		BSLL(NUM_ROW_RIGHT_LAYER)
-		BSLL(NUM_ROW_LAYER)
-		BSLL(FN_MEDIA_LAYER)
+		BSLL(BASE_LAYER, BASE_LAYER)
+		BSLL(NUM_LOCK_LAYER, NUM_LOCK_LAYER)
+		BSLL(SYMBOLS_LAYER, SYMBOLS_LAYER)
+		BSLL(VIM_NAV_LAYER, VIM_NAV_LAYER)
+		BSLL(NAV_NUM_LAYER, NAV_NUM_LAYER)
+		BSLL(CALLUM_LAYER, CALLUM_LAYER)
+		BSLL(NUM_ROW_LEFT_LAYER, NUM_ROW_LAYER)
+		BSLL(NUM_ROW_RIGHT_LAYER, NUM_ROW_LAYER)
+		BSLL(NUM_ROW_LAYER, NUM_ROW_LAYER)
+		BSLL(FN_MEDIA_LAYER, FN_MEDIA_LAYER)
 
     // like ZMK's sticky key (sk) but with a more robust timing
     OMIT_IF_NO_REF osm: one_shot_modifier {
