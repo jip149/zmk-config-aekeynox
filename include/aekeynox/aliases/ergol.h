@@ -64,6 +64,13 @@
 #define S_MONEY &kp LS(N1)
 
 /**
+ * Non-ASCII Symbols
+ */
+
+#define C_NBSP &kp LS(SPACE)
+#define C_NNBSP &kp LS(RALT(SPACE))
+
+/**
  * Caps-Word
  */
 
