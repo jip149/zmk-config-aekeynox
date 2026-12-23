@@ -207,6 +207,7 @@
 #define C_FEM   OS_SELECT ( &none          , CP1252_FEMININE_ORDINAL   ,               ,               ) // ª
 #define C_MASC  OS_SELECT ( &none          , CP1252_MASCULINE_ORDINAL  ,               ,               ) // º
 #define C_NBSP  OS_SELECT ( &kp SPACE      , CP1252_NO_BREAK_SPACE     , &kp RA(SPACE) ,               )
+#define C_NNBSP C_NBSP
 
 // math                   ( default   , CP1252                , macOS         , Linux         )
 #define C_EURO  OS_SELECT ( &kp RA(E) ,                       , &kp RA(RBKT)  ,               ) // €
