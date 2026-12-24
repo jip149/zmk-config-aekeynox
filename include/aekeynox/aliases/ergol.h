@@ -15,6 +15,65 @@
 #define X_SAVE  &kp CMD(S)
 #define X_ALL   &kp CMD(A)
 
+
+/**
+ * Characters
+ */
+
+#define K_A A
+#define K_B B
+#define K_C W
+#define K_D I
+#define K_E D
+#define K_F G
+#define K_G COMMA
+#define K_H M
+#define K_I L
+#define K_J Y
+#define K_K FLSH
+#define K_L H
+#define K_M U
+#define K_N F
+#define K_O E
+#define K_P U
+#define K_Q Q
+#define K_R J
+#define K_S S
+#define K_T K
+#define K_U SEMI
+#define K_V V
+#define K_W T
+#define K_X X
+#define K_Y P
+#define K_Z Z
+
+#define C_A &kp K_A
+#define C_B &kp K_B
+#define C_C &kp K_C
+#define C_D &kp K_D
+#define C_E &kp K_E
+#define C_F &kp K_F
+#define C_G &kp K_G
+#define C_H &kp K_H
+#define C_I &kp K_I
+#define C_J &kp K_J
+#define C_K &kp K_K
+#define C_L &kp K_L
+#define C_M &kp K_M
+#define C_N &kp K_N
+#define C_O &kp K_O
+#define C_P &kp K_P
+#define C_Q &kp K_Q
+#define C_R &kp K_R
+#define C_S &kp K_S
+#define C_T &kp K_T
+#define C_U &kp K_U
+#define C_V &kp K_V
+#define C_W &kp K_W
+#define C_X &kp K_X
+#define C_Y &kp K_Y
+#define C_Z &kp K_Z
+
 /**
  * Arsenik Symbols:
  *   ^<>$% @&*'`
