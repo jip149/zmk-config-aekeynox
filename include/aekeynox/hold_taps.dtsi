@@ -196,7 +196,7 @@
 #define EZ_SL(layer)  bsl (layer) (layer)
 #define EZ_SLT(layer) BSLT_NAME(layer) (layer) (0)
 #define EZ_SK(mod)    bsk (mod) (mod)
-#define EZ_SKT(mod)   BSKT_NAME(mod) (mod) (0)
+#define EZ_SKT(mod)   BSKT_NAME(mod) (MOD_KEYCODE(mod)) (0)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
 #define SHIFT_CAPS    shift_caps (LSHIFT) (0)
@@ -301,16 +301,17 @@
     };
 		
 		// sticky key, but double tapping toggles the key
-		#define TDKT_NAME(mod) tdkt_##mod
-		#define TDKT_DESC(mod) tap_dance_key_toggle_##mod
-		#define BSKT_NAME(mod) bskt_##mod
-		#define BSKT_DESC(mod) better_sticky_key_toggle_##mod
+    #define BSKT_PASTER(x, y) x##y
+		#define TDKT_NAME(mod) BSKT_PASTER(tdkt_, mod)
+		#define TDKT_DESC(mod) BSKT_PASTER(tap_dance_key_toggle_, mod)
+		#define BSKT_NAME(mod) BSKT_PASTER(bskt_, mod)
+		#define BSKT_DESC(mod) BSKT_PASTER(better_sticky_key_toggle_, mod)
 		#define BSKTT(mod, toggle_mod) \
 		  OMIT_IF_NO_REF TDKT_NAME(mod): TDKT_DESC(mod) { \
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
         tapping-term-ms = <TAPPING_TERM>; \
-        bindings = <&osm (mod)>, <&kt (toggle_mod)>; \
+        bindings = <&osm (MOD_KEYCODE(mod))>, <&kt (MOD_KEYCODE(toggle_mod))>; \
 			}; \
 		  OMIT_IF_NO_REF BSKT_NAME(mod): BSKT_DESC(mod) { \
         compatible = "zmk,behavior-hold-tap"; \
@@ -320,15 +321,16 @@
         bindings = <&kp>, <&TDKT_NAME(mod)>; \
       };
 		#define BSKT(mod) BSKTT(mod, mod)
+		#define MOD_KEYCODE(mod) ((mod && MOD_LSFT) * LSHIFT + (mod && MOD_LALT) * LALT (mod && MOD_LCTL) * LCTRL + (mod && MOD_LGUI) * LGUI + (mod && MOD_RSFT) * RSHIFT + (mod && MOD_RALT) * RALT (mod && MOD_RCTL) * RCTRL + (mod && MOD_RGUI) * RGUI)
 
-		BSKT(LSHIFT)
-		BSKT(LALT)
-		BSKT(LCTRL)
-		BSKT(LGUI)
-		BSKT(RSHIFT)
-		BSKT(RALT)
-		BSKT(RCTRL)
-		BSKT(RGUI)
+		BSKT(MOD_LSFT)
+		BSKT(MOD_LALT)
+		BSKT(MOD_LCTL)
+		BSKT(MOD_LGUI)
+		BSKT(MOD_RSFT)
+		BSKT(MOD_RALT)
+		BSKT(MOD_RCTL)
+		BSKT(MOD_RGUI)
 
     // Lazy version
     OMIT_IF_NO_REF skl: sticky_key_lazy {
