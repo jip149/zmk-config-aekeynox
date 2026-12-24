@@ -322,6 +322,19 @@
       };
 		#define BSKT(mod) BSKTT(mod, mod)
 
+		  OMIT_IF_NO_REF TDKT_NAME(LSHIFT): TDKT_DESC(SHIFT) {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <TAPPING_TERM>;
+        bindings = <&osm (LSHIFT)>, <&kt (LSHIFT)>;
+			};
+		  OMIT_IF_NO_REF BSKT_NAME(LSHIFT): BSKT_DESC(LSHIFT) {
+        compatible = "zmk,behavior-hold-tap";
+        #binding-cells = <2>;
+        tapping-term-ms = <TAPPING_TERM>;
+        flavor = "tap-preferred";
+        bindings = <&kp>, <&TDKT_NAME(LSHIFT)>;
+      };
 		BSKT(LSHIFT)
 		BSKT(LALT)
 		BSKT(LCTRL)
