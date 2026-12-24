@@ -148,14 +148,14 @@
   #define RTHUMB_TUCK   &sym_shift_altgr
 #elif defined HT_CALLUM_MODS
   #define LTHUMB_TUCK   &SHIFT_CAPS
-  #define LTHUMB_HOME   &EZ_SLL(VIM_NAV_LAYER)
-  #define LTHUMB_REACH  &EZ_SLL(NUM_ROW_LEFT_LAYER)
-  #define RTHUMB_REACH  &EZ_SLL(NUM_ROW_RIGHT_LAYER)
-  #define RTHUMB_HOME   &EZ_SLL(VIM_NAV_LAYER)
+  #define LTHUMB_HOME   &EZ_SLT(VIM_NAV_LAYER)
+  #define LTHUMB_REACH  &EZ_SLT(NUM_ROW_LEFT_LAYER)
+  #define RTHUMB_REACH  &EZ_SLT(NUM_ROW_RIGHT_LAYER)
+  #define RTHUMB_HOME   &EZ_SLT(VIM_NAV_LAYER)
 	#ifndef KB_LAYOUT_ERGOL
-    #define RTHUMB_TUCK &EZ_SLL(SYMBOLS_LAYER)
+    #define RTHUMB_TUCK &EZ_SLT(SYMBOLS_LAYER)
 	#else
-	  #define RTHUMB_TUCK &EZ_SKL(RALT)
+	  #define RTHUMB_TUCK &EZ_SKT(RALT)
 	#endif
 #elif defined HT_TWO_THUMB_KEYS || defined HT_CALLUM_MODS_2TK
   #define LTHUMB_TUCK   &mt LSHIFT REACH_TAP
@@ -194,8 +194,9 @@
  */
 
 #define EZ_SL(layer)  bsl (layer) (layer)
-#define EZ_SLL(layer) BSLL_NAME(layer) (layer) (0)
+#define EZ_SLT(layer) BSLT_NAME(layer) (layer) (0)
 #define EZ_SK(mod)    bsk (mod) (mod)
+#define EZ_SKT(mod)   BSKT_NAME(mod) (mod) (0)
 #define EZ_SKL(mod)   bskl (mod) (mod)
 #define EZ_LSK(mod)   lbsk (mod) (mod)
 #define SHIFT_CAPS    shift_caps (LSHIFT) (0)
@@ -249,37 +250,37 @@
       bindings = <&mo>, <&osl>;
     };
 
-    // sticky layer, but double tapping locks the layer
-    #define BSLL_PASTER(x, y) x##y
-		#define TDLL_NAME(layer) BSLL_PASTER(tdll_, layer)
-		#define TDLL_DESC(layer) BSLL_PASTER(tap_dance_layer_lock_, layer)
-		#define BSLL_NAME(layer) BSLL_PASTER(bsll_, layer)
-		#define BSLL_DESC(layer) BSLL_PASTER(better_sticky_layer_lock_, layer)
-		#define BSLL(layer, lock_layer) \
-		  OMIT_IF_NO_REF TDLL_NAME(layer): TDLL_DESC(layer) { \
+    // sticky layer, but double tapping toggles the layer
+    #define BSLT_PASTER(x, y) x##y
+		#define TDLT_NAME(layer) BSLT_PASTER(tdlt_, layer)
+		#define TDLT_DESC(layer) BSLT_PASTER(tap_dance_layer_toggle_, layer)
+		#define BSLT_NAME(layer) BSLT_PASTER(bslt_, layer)
+		#define BSLT_DESC(layer) BSLT_PASTER(better_sticky_layer_toggle_, layer)
+		#define BSLT(layer, toggle_layer) \
+		  OMIT_IF_NO_REF TDLT_NAME(layer): TDLT_DESC(layer) { \
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
         tapping-term-ms = <TAPPING_TERM>; \
-        bindings = <&osl (layer)>, <&tog (lock_layer)>; \
+        bindings = <&osl (layer)>, <&tog (toggle_layer)>; \
 			}; \
-		  OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
+		  OMIT_IF_NO_REF BSLT_NAME(layer): BSLT_DESC(layer) { \
         compatible = "zmk,behavior-hold-tap"; \
         #binding-cells = <2>; \
         tapping-term-ms = <TAPPING_TERM>; \
         flavor = "tap-preferred"; \
-        bindings = <&mo>, <&TDLL_NAME(layer)>; \
+        bindings = <&mo>, <&TDLT_NAME(layer)>; \
       };
 
-		BSLL(BASE_LAYER, BASE_LAYER)
-		BSLL(NUM_LOCK_LAYER, NUM_LOCK_LAYER)
-		BSLL(SYMBOLS_LAYER, SYMBOLS_LAYER)
-		BSLL(VIM_NAV_LAYER, VIM_NAV_LAYER)
-		BSLL(NAV_NUM_LAYER, NAV_NUM_LAYER)
-		BSLL(CALLUM_LAYER, CALLUM_LAYER)
-		BSLL(NUM_ROW_LEFT_LAYER, NUM_ROW_LAYER)
-		BSLL(NUM_ROW_RIGHT_LAYER, NUM_ROW_LAYER)
-		BSLL(NUM_ROW_LAYER, NUM_ROW_LAYER)
-		BSLL(FN_MEDIA_LAYER, FN_MEDIA_LAYER)
+		BSLT(BASE_LAYER, BASE_LAYER)
+		BSLT(NUM_LOCK_LAYER, NUM_LOCK_LAYER)
+		BSLT(SYMBOLS_LAYER, SYMBOLS_LAYER)
+		BSLT(VIM_NAV_LAYER, VIM_NAV_LAYER)
+		BSLT(NAV_NUM_LAYER, NAV_NUM_LAYER)
+		BSLT(CALLUM_LAYER, CALLUM_LAYER)
+		BSLT(NUM_ROW_LEFT_LAYER, NUM_ROW_LAYER)
+		BSLT(NUM_ROW_RIGHT_LAYER, NUM_ROW_LAYER)
+		BSLT(NUM_ROW_LAYER, NUM_ROW_LAYER)
+		BSLT(FN_MEDIA_LAYER, FN_MEDIA_LAYER)
 
     // like ZMK's sticky key (sk) but with a more robust timing
     OMIT_IF_NO_REF osm: one_shot_modifier {
@@ -297,6 +298,26 @@
       bindings = <&kp>, <&osm>;
       hold-while-undecided;
     };
+		// sticky key, but double tapping toggles the key
+    #define BSKT_PASTER(x, y) x##y
+		#define TDKT_NAME(mod) BSKL_PASTER(tdkt_, mod)
+		#define TDKT_DESC(mod) BSKL_PASTER(tap_dance_key_toggle_, mod)
+		#define BSKT_NAME(mod) BSKL_PASTER(bskt_, mod)
+		#define BSKT_DESC(mod) BSKL_PASTER(better_sticky_key_toggle_, mod)
+		#define BSKT(mod, toggle_mod) \
+		  OMIT_IF_NO_REF TDKT_NAME(mod): TDKT_DESC(mod) { \
+        compatible = "zmk,behavior-tap-dance"; \
+        #binding-cells = <0>; \
+        tapping-term-ms = <TAPPING_TERM>; \
+        bindings = <&osm (mod)>, <&kt (toggle_mod)>; \
+			}; \
+		  OMIT_IF_NO_REF BSKT_NAME(mod): BSKT_DESC(mod) { \
+        compatible = "zmk,behavior-hold-tap"; \
+        #binding-cells = <2>; \
+        tapping-term-ms = <TAPPING_TERM>; \
+        flavor = "tap-preferred"; \
+        bindings = <&kp>, <&TDKT_NAME(mod)>; \
+      };
     // Lazy version
     OMIT_IF_NO_REF skl: sticky_key_lazy {
       compatible = "zmk,behavior-sticky-key";
