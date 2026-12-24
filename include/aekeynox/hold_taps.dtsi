@@ -9,12 +9,12 @@
 #define BASE_LAYER          0
 #define NUM_LOCK_LAYER      1
 #define SYMBOLS_LAYER       2
-#define VIM_NAV_LAYER       3
-#define NAV_NUM_LAYER       4
-#define CALLUM_LAYER        5
-#define NUM_ROW_LEFT_LAYER  6
-#define NUM_ROW_RIGHT_LAYER 7
-#define NUM_ROW_LAYER       8
+#define NUM_ROW_LEFT_LAYER  3
+#define NUM_ROW_RIGHT_LAYER 4
+#define NUM_ROW_LAYER       5
+#define VIM_NAV_LAYER       6
+#define NAV_NUM_LAYER       7
+#define CALLUM_LAYER        8
 #define FN_MEDIA_LAYER      9
 
 // Potentially used by other keymaps deriving from this one, who may add extra layers.
