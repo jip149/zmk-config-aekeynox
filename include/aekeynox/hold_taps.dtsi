@@ -155,7 +155,7 @@
 	#ifndef KB_LAYOUT_ERGOL
     #define RTHUMB_TUCK &EZ_SLT(SYMBOLS_LAYER)
 	#else
-	  #define RTHUMB_TUCK &EZ_SKT(RALT)
+	  #define RTHUMB_TUCK &EZ_SKT(MOD_RALT)
 	#endif
 #elif defined HT_TWO_THUMB_KEYS || defined HT_CALLUM_MODS_2TK
   #define LTHUMB_TUCK   &mt LSHIFT REACH_TAP
