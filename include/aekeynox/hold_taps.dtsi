@@ -322,7 +322,7 @@
       };
 		#define BSKT(mod) BSKTT(mod, mod)
 
-		  OMIT_IF_NO_REF TDKT_NAME(LSHIFT): TDKT_DESC(LSHIFT) {
+		  OMIT_IF_NO_REF TDKT_NAME(1): TDKT_DESC(1) {
         compatible = "zmk,behavior-tap-dance";
         #binding-cells = <0>;
         tapping-term-ms = <TAPPING_TERM>;
