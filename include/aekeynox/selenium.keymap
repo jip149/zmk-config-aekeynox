@@ -61,7 +61,7 @@
         &trans  ,  &kp ESC  &kp HOME &kp UP   &kp END   &kp PG_UP   ,   &to BASE_LAYER S_N7  S_N8  S_N9  S_FSLH  ,  &trans ,
         &trans  ,  S_EQUAL  &kp LEFT &kp DOWN &kp RIGHT &kp PG_DN   ,   S_MINUS        S_N4  S_N5  S_N6  S_N0    ,  &trans ,
         &trans  ,  S_MONEY  S_COLON  S_STAR   S_PLUS    S_PRCNT     ,   S_COMMA        S_N1  S_N2  S_N3  S_DOT   ,  &trans ,
-                 &trans , &sc NAV_NUM_LAYER BACKSPACE , &kp (TAB)   ,   &trans , &lt NAV_NUM_LAYER LS(SPACE) , &EZ_SLL(SYMBOLS_LAYER)
+                 &trans , &sc NAV_NUM_LAYER BACKSPACE , &kp (TAB)   ,   &trans , &lt NAV_NUM_LAYER LS(SPACE) , &EZ_SLT(SYMBOLS_LAYER)
       )>;
     };
 
@@ -86,7 +86,7 @@
         &trans  ,  &kp RS(N1)    &kp RS(N2)    &kp RS(N3)    &kp RS(N4)    &kp RS(N5)   ,  &trans  &trans  &trans  &trans  &trans  ,  &trans ,
         &trans  ,  &EZ_SKL(LSFT) &EZ_SKL(LGUI) &EZ_SKL(LCTL) &EZ_SKL(LALT) &trans       ,  &trans  &trans  &trans  &trans  &trans  ,  &trans ,
         &trans  ,  S_N1          S_N2          S_N3          S_N4          S_N5         ,  &trans  &trans  &trans  &trans  &trans  ,  &trans ,
-                                                         &trans , &trans , &trans       ,  &EZ_SLL(NUM_ROW_LAYER) , &trans , &trans
+                                                         &trans , &trans , &trans       ,  &EZ_SLT(NUM_ROW_LAYER) , &trans , &trans
       )>;
     };
 
@@ -99,7 +99,7 @@
         &trans  ,  &trans  &trans  &trans  &trans  &trans   ,   &kp LS(N6) &kp LS(N7)    &kp LS(N8)    &kp LS(N9)    &kp LS(N0)     ,  &trans ,
         &trans  ,  &trans  &trans  &trans  &trans  &trans   ,   &trans     &EZ_SKL(LALT) &EZ_SKL(LCTL) &EZ_SKL(LGUI) &EZ_SKL(LSFT)  ,  &trans ,
         &trans  ,  &trans  &trans  &trans  &trans  &trans   ,   S_N6       S_N7          S_N8          S_N9          S_N0           ,  &trans ,
-            RTHUMB_TUCK , &trans , &EZ_SLL(NUM_ROW_LAYER)   ,   &trans , &trans, &trans
+            RTHUMB_TUCK , &trans , &EZ_SLT(NUM_ROW_LAYER)   ,   &trans , &trans, &trans
       )>;
     };
 
@@ -112,7 +112,7 @@
         &trans  ,  &kp RS(N1) &kp RS(N2) &kp RS(N3) &kp RS(N4) &kp RS(N5)   ,   &kp LS(N6) &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp LS(N0)  ,  &trans ,
         &trans  ,  &kp N1     &kp N2     &kp N3     &kp N4     &kp N5       ,   &kp N6     &kp N7     &kp N8     &kp N9     &kp N0      ,  &trans ,
         &trans  ,  &none      S_PLUS    S_MINUS    S_FSLH     S_STAR        ,   S_DOT      &none      &none      S_COLON    S_MONEY     ,  &trans ,
-                                                 &trans , &trans , &trans   ,   &trans , &trans, &EZ_SK(RALT)
+                                                 &trans , &trans , &trans   ,   &trans , &trans, &EZ_SKT(RALT)
       )>;
     };
 
@@ -125,7 +125,7 @@
         &trans  ,  X_REDO   &vim_prev &vim_next &kp ENTER &kp ESC   ,   &kp HOME &kp PG_DN &kp PG_UP     &kp END   &kp DEL    ,  &trans ,
         &trans  ,  X_ALL    X_SHTAB   &kp TAB   &kp SPACE &kp BSPC  ,   &kp LEFT &kp DOWN  &kp UP        &kp RIGHT &kp INS    ,  &trans ,
         &trans  ,  X_UNDO   X_CUT     X_COPY    X_PASTE   &kp DEL   ,   C_NNBSP  C_NBSP    &kp C_AL_LOCK &kp SCLK  &kp PSCRN  ,  &trans ,
-                         &trans , &trans , &EZ_SLL(FN_MEDIA_LAYER)  ,   &EZ_SLL(FN_MEDIA_LAYER) ,  &trans, &trans
+                         &trans , &trans , &EZ_SLT(FN_MEDIA_LAYER)  ,   &EZ_SLT(FN_MEDIA_LAYER) ,  &trans, &trans
       )>;
     };
 
