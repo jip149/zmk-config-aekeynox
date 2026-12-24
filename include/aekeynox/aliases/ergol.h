@@ -68,7 +68,7 @@
  */
 
 #define C_NBSP &kp LS(SPACE)
-#define C_NNBSP &kp LS(RALT(SPACE))
+#define C_NNBSP &kp LS(RA(SPACE))
 
 /**
  * Caps-Word
