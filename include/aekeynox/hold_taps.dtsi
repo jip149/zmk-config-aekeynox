@@ -301,11 +301,10 @@
     };
 		
 		// sticky key, but double tapping toggles the key
-    #define BSKT_PASTER(x, y) x##y
-		#define TDKT_NAME(mod) BSKT_PASTER(tdkt_, mod)
-		#define TDKT_DESC(mod) BSKT_PASTER(tap_dance_key_toggle_, mod)
-		#define BSKT_NAME(mod) BSKT_PASTER(bskt_, mod)
-		#define BSKT_DESC(mod) BSKT_PASTER(better_sticky_key_toggle_, mod)
+		#define TDKT_NAME(mod) tdkt_##mod
+		#define TDKT_DESC(mod) tap_dance_key_toggle_##mod
+		#define BSKT_NAME(mod) bskt_##mod
+		#define BSKT_DESC(mod) better_sticky_key_toggle_##mod
 		#define BSKTT(mod, toggle_mod) \
 		  OMIT_IF_NO_REF TDKT_NAME(mod): TDKT_DESC(mod) { \
         compatible = "zmk,behavior-tap-dance"; \
@@ -322,19 +321,6 @@
       };
 		#define BSKT(mod) BSKTT(mod, mod)
 
-		  OMIT_IF_NO_REF TDKT_NAME(1): TDKT_DESC(1) {
-        compatible = "zmk,behavior-tap-dance";
-        #binding-cells = <0>;
-        tapping-term-ms = <TAPPING_TERM>;
-        bindings = <&osm (LSHIFT)>, <&kt (LSHIFT)>;
-			};
-		  OMIT_IF_NO_REF BSKT_NAME(LSHIFT): BSKT_DESC(LSHIFT) {
-        compatible = "zmk,behavior-hold-tap";
-        #binding-cells = <2>;
-        tapping-term-ms = <TAPPING_TERM>;
-        flavor = "tap-preferred";
-        bindings = <&kp>, <&TDKT_NAME(LSHIFT)>;
-      };
 		BSKT(LSHIFT)
 		BSKT(LALT)
 		BSKT(LCTRL)
