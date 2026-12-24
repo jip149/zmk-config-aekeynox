@@ -311,7 +311,7 @@
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
         tapping-term-ms = <TAPPING_TERM>; \
-        bindings = <&osm (MOD_KEYCODE(mod))>, <&kt (MOD_KEYCODE(toggle_mod))>; \
+        bindings = <&osm MOD_KEYCODE(mod)>, <&kt MOD_KEYCODE(toggle_mod)>; \
 			}; \
 		  OMIT_IF_NO_REF BSKT_NAME(mod): BSKT_DESC(mod) { \
         compatible = "zmk,behavior-hold-tap"; \
@@ -321,7 +321,7 @@
         bindings = <&kp>, <&TDKT_NAME(mod)>; \
       };
 		#define BSKT(mod) BSKTT(mod, mod)
-		#define MOD_KEYCODE(mod) ((mod && MOD_LSFT) * LSHIFT + (mod && MOD_LALT) * LALT (mod && MOD_LCTL) * LCTRL + (mod && MOD_LGUI) * LGUI + (mod && MOD_RSFT) * RSHIFT + (mod && MOD_RALT) * RALT (mod && MOD_RCTL) * RCTRL + (mod && MOD_RGUI) * RGUI)
+		#define MOD_KEYCODE(mod) ((mod & MOD_LSFT) * LSHIFT + (mod & MOD_LALT) * LALT + (mod & MOD_LCTL) * LCTRL + (mod & MOD_LGUI) * LGUI + (mod & MOD_RSFT) * RSHIFT + (mod & MOD_RALT) * RALT (mod & MOD_RCTL) * RCTRL + (mod & MOD_RGUI) * RGUI)
 
 		BSKT(MOD_LSFT)
 		BSKT(MOD_LALT)
