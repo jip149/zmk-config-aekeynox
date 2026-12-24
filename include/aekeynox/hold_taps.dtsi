@@ -321,7 +321,7 @@
         bindings = <&kp>, <&TDKT_NAME(mod)>; \
       };
 		#define BSKT(mod) BSKTT(mod, mod)
-		#define MOD_KEYCODE(mod) ((mod & MOD_LSFT) * LSHIFT + (mod & MOD_LALT) * LALT + (mod & MOD_LCTL) * LCTRL + (mod & MOD_LGUI) * LGUI + (mod & MOD_RSFT) * RSHIFT + (mod & MOD_RALT) * RALT (mod & MOD_RCTL) * RCTRL + (mod & MOD_RGUI) * RGUI)
+		#define MOD_KEYCODE(mod) ((mod & MOD_LSFT) * LSHIFT + (mod & MOD_LALT) * LALT + (mod & MOD_LCTL) * LCTRL + (mod & MOD_LGUI) * LGUI + (mod & MOD_RSFT) * RSHIFT + (mod & MOD_RALT) * RALT + (mod & MOD_RCTL) * RCTRL + (mod & MOD_RGUI) * RGUI)
 
 		BSKT(MOD_LSFT)
 		BSKT(MOD_LALT)
