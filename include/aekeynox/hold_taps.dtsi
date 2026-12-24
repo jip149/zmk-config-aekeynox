@@ -302,10 +302,10 @@
 		
 		// sticky key, but double tapping toggles the key
     #define BSKT_PASTER(x, y) x##y
-		#define TDKT_NAME(mod) BSKL_PASTER(tdkt_, mod)
-		#define TDKT_DESC(mod) BSKL_PASTER(tap_dance_key_toggle_, mod)
-		#define BSKT_NAME(mod) BSKL_PASTER(bskt_, mod)
-		#define BSKT_DESC(mod) BSKL_PASTER(better_sticky_key_toggle_, mod)
+		#define TDKT_NAME(mod) BSKT_PASTER(tdkt_, mod)
+		#define TDKT_DESC(mod) BSKT_PASTER(tap_dance_key_toggle_, mod)
+		#define BSKT_NAME(mod) BSKT_PASTER(bskt_, mod)
+		#define BSKT_DESC(mod) BSKT_PASTER(better_sticky_key_toggle_, mod)
 		#define BSKTT(mod, toggle_mod) \
 		  OMIT_IF_NO_REF TDKT_NAME(mod): TDKT_DESC(mod) { \
         compatible = "zmk,behavior-tap-dance"; \
