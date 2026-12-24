@@ -322,14 +322,14 @@
       };
 		#define BSKT(mod) BSKTT(mod, mod)
 
-		BSKT(LS)
+		BSKT(LSHIFT)
 		BSKT(LALT)
-		BSKT(LCMD)
-		BSKT(LWIN)
-		BSKT(RS)
+		BSKT(LCTRL)
+		BSKT(LGUI)
+		BSKT(RSHIFT)
 		BSKT(RALT)
-		BSKT(RCMD)
-		BSKT(RWIN)
+		BSKT(RCTRL)
+		BSKT(RGUI)
 
     // Lazy version
     OMIT_IF_NO_REF skl: sticky_key_lazy {
