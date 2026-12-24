@@ -256,7 +256,7 @@
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
         tapping-term-ms = <TAPPING_TERM>; \
-        bindings = <&osl (layer)>, <&to (lock_layer)>; \
+        bindings = <&osl (layer)>, <&tog (lock_layer)>; \
 			}; \
 		  OMIT_IF_NO_REF BSLL_NAME(layer): BSLL_DESC(layer) { \
         compatible = "zmk,behavior-hold-tap"; \
