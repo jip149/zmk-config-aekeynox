@@ -256,7 +256,7 @@
 		#define TDLT_DESC(layer) BSLT_PASTER(tap_dance_layer_toggle_, layer)
 		#define BSLT_NAME(layer) BSLT_PASTER(bslt_, layer)
 		#define BSLT_DESC(layer) BSLT_PASTER(better_sticky_layer_toggle_, layer)
-		#define BSLT(layer, toggle_layer) \
+		#define BSLTT(layer, toggle_layer) \
 		  OMIT_IF_NO_REF TDLT_NAME(layer): TDLT_DESC(layer) { \
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
@@ -270,17 +270,18 @@
         flavor = "tap-preferred"; \
         bindings = <&mo>, <&TDLT_NAME(layer)>; \
       };
+		#define BSLT(layer) BSLTT(layer, layer)
 
-		BSLT(BASE_LAYER, BASE_LAYER)
-		BSLT(NUM_LOCK_LAYER, NUM_LOCK_LAYER)
-		BSLT(SYMBOLS_LAYER, SYMBOLS_LAYER)
-		BSLT(VIM_NAV_LAYER, VIM_NAV_LAYER)
-		BSLT(NAV_NUM_LAYER, NAV_NUM_LAYER)
-		BSLT(CALLUM_LAYER, CALLUM_LAYER)
-		BSLT(NUM_ROW_LEFT_LAYER, NUM_ROW_LAYER)
-		BSLT(NUM_ROW_RIGHT_LAYER, NUM_ROW_LAYER)
-		BSLT(NUM_ROW_LAYER, NUM_ROW_LAYER)
-		BSLT(FN_MEDIA_LAYER, FN_MEDIA_LAYER)
+		BSLT(BASE_LAYER)
+		BSLT(NUM_LOCK_LAYER)
+		BSLT(SYMBOLS_LAYER)
+		BSLT(VIM_NAV_LAYER)
+		BSLT(NAV_NUM_LAYER)
+		BSLT(CALLUM_LAYER)
+		BSLTT(NUM_ROW_LEFT_LAYER, NUM_ROW_LAYER)
+		BSLTT(NUM_ROW_RIGHT_LAYER, NUM_ROW_LAYER)
+		BSLT(NUM_ROW_LAYER)
+		BSLT(FN_MEDIA_LAYER)
 
     // like ZMK's sticky key (sk) but with a more robust timing
     OMIT_IF_NO_REF osm: one_shot_modifier {
@@ -298,13 +299,14 @@
       bindings = <&kp>, <&osm>;
       hold-while-undecided;
     };
+		
 		// sticky key, but double tapping toggles the key
     #define BSKT_PASTER(x, y) x##y
 		#define TDKT_NAME(mod) BSKL_PASTER(tdkt_, mod)
 		#define TDKT_DESC(mod) BSKL_PASTER(tap_dance_key_toggle_, mod)
 		#define BSKT_NAME(mod) BSKL_PASTER(bskt_, mod)
 		#define BSKT_DESC(mod) BSKL_PASTER(better_sticky_key_toggle_, mod)
-		#define BSKT(mod, toggle_mod) \
+		#define BSKTT(mod, toggle_mod) \
 		  OMIT_IF_NO_REF TDKT_NAME(mod): TDKT_DESC(mod) { \
         compatible = "zmk,behavior-tap-dance"; \
         #binding-cells = <0>; \
@@ -318,6 +320,17 @@
         flavor = "tap-preferred"; \
         bindings = <&kp>, <&TDKT_NAME(mod)>; \
       };
+		#define BSKT(mod) BSKTT(mod, mod)
+
+		BSKT(LS)
+		BSKT(LALT)
+		BSKT(LCMD)
+		BSKT(LWIN)
+		BSKT(RS)
+		BSKT(RALT)
+		BSKT(RCMD)
+		BSKT(RWIN)
+
     // Lazy version
     OMIT_IF_NO_REF skl: sticky_key_lazy {
       compatible = "zmk,behavior-sticky-key";
