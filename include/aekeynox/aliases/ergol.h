@@ -121,6 +121,19 @@
 #define S_COMMA &kp DOT
 #define S_DOT   &kp N
 #define S_MONEY &kp LS(N1)
+#define S_APOS  &apos
+
+/ {
+  behaviors {
+    OMIT_IF_NO_REF apos: apos {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings =
+        <&macro_tap &kp O>,
+        <&macro_tap &kp SPACE>
+    };
+  };
+};
 
 /**
  * Non-ASCII Symbols
