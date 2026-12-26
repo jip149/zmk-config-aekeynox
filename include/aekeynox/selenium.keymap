@@ -122,9 +122,9 @@
     vim_nav_layer: vim_nav_layer {
       display-name = "VimNav";
       bindings = <SELENIUM_KEYMAP_BINDINGS(
-        &trans  ,  X_REDO   &vim_prev &vim_next &kp ENTER &kp ESC   ,   &kp HOME &kp PG_DN &kp PG_UP     &kp END   &kp DEL    ,  &trans ,
-        &trans  ,  X_ALL    X_SHTAB   &kp TAB   &kp SPACE &kp BSPC  ,   &kp LEFT &kp DOWN  &kp UP        &kp RIGHT &kp INS    ,  &trans ,
-        &trans  ,  X_UNDO   X_CUT     X_COPY    X_PASTE   &kp DEL   ,   C_NNBSP  C_NBSP    &kp C_AL_LOCK &kp SCLK  &kp PSCRN  ,  &trans ,
+        &trans  ,  X_REDO   &vim_prev &vim_next &kp ENTER &kp ESC   ,   &kp HOME &kp PG_DN &kp PG_UP  &kp END        &kp INS    ,  &trans ,
+        &trans  ,  X_ALL    X_SHTAB   &kp TAB   &kp SPACE &kp BSPC  ,   &kp LEFT &kp DOWN  &kp UP     &kp RIGHT      &kp PSCRN  ,  &trans ,
+        &trans  ,  X_UNDO   X_CUT     X_COPY    X_PASTE   &kp DEL   ,   C_NNBSP  S_APOS    C_NBSP     &kp C_AL_LOCK  &kp SCLK   ,  &trans ,
                          &trans , &trans , &EZ_SLT(FN_MEDIA_LAYER)  ,   &EZ_SLT(FN_MEDIA_LAYER) ,  &trans, &trans
       )>;
     };
